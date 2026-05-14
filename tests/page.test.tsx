@@ -7,13 +7,21 @@ import Home from "@/app/page";
 
 describe("Home", () => {
   it(
-    "renderiza título",
-    () => {
-      render(<Home />);
+    "renderiza tarefas iniciais",
+    async () => {
+      const Page = await Home();
+
+      render(Page);
 
       expect(
         screen.getByText(
-          "Lista de Tarefas"
+          "Estudar Next.js"
+        )
+      ).toBeInTheDocument();
+
+      expect(
+        screen.getByText(
+          "Aprender testes"
         )
       ).toBeInTheDocument();
     }

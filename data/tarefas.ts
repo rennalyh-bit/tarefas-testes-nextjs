@@ -1,4 +1,9 @@
-export const tarefas = [
+export interface Tarefa {
+  id: number;
+  titulo: string;
+}
+
+const tarefas: Tarefa[] = [
   {
     id: 1,
     titulo: "Estudar Next.js",
@@ -8,3 +13,7 @@ export const tarefas = [
     titulo: "Aprender testes",
   },
 ];
+
+export async function buscarTarefas() {
+  return Promise.resolve(tarefas);
+}

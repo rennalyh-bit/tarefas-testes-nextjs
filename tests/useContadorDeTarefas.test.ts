@@ -8,16 +8,43 @@ describe(
     it(
       "retorna quantidade correta",
       () => {
+        const tarefas = [
+          {
+            id: 1,
+            titulo: "Tarefa 1",
+          },
+          {
+            id: 2,
+            titulo: "Tarefa 2",
+          },
+        ];
+
         const { result } =
           renderHook(() =>
             useContadorDeTarefas(
-              5
+              tarefas
             )
           );
 
         expect(
           result.current
-        ).toBe(5);
+        ).toBe(2);
+      }
+    );
+
+    it(
+      "retorna zero sem tarefas",
+      () => {
+        const { result } =
+          renderHook(() =>
+            useContadorDeTarefas(
+              []
+            )
+          );
+
+        expect(
+          result.current
+        ).toBe(0);
       }
     );
   }

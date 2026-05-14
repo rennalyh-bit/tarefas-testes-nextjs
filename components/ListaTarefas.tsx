@@ -4,17 +4,25 @@ import { useState } from "react";
 
 import NovaTarefa from "@/components/NovaTarefa";
 
-import { tarefas as tarefasIniciais } from "@/data/tarefas";
+import {
+  Tarefa,
+} from "@/data/tarefas";
 
 import { useContadorDeTarefas } from "@/hooks/useContadorDeTarefas";
 
-export default function ListaTarefas() {
+interface Props {
+  tarefasIniciais: Tarefa[];
+}
+
+export default function ListaTarefas({
+  tarefasIniciais,
+}: Props) {
   const [tarefas, setTarefas] =
     useState(tarefasIniciais);
 
   const total =
     useContadorDeTarefas(
-      tarefas.length
+      tarefas
     );
 
   function adicionarTarefa(
@@ -38,7 +46,7 @@ export default function ListaTarefas() {
 
   return (
     <div>
-      <p>Total: {total}</p>
+      <p>Total de tarefas: {total}</p>
 
       <NovaTarefa
         adicionarTarefa={
@@ -48,7 +56,12 @@ export default function ListaTarefas() {
 
       <ul>
         {tarefas.map((tarefa) => (
-          <li key={tarefa.id}>
+          <li
+            key={tarefa.id}
+            style={{
+              marginBottom: "10px",
+            }}
+          >
             {tarefa.titulo}
 
             <button
@@ -57,6 +70,9 @@ export default function ListaTarefas() {
                   tarefa.id
                 )
               }
+              style={{
+                marginLeft: "10px",
+              }}
             >
               Remover
             </button>
